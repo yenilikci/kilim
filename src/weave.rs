@@ -1,7 +1,7 @@
 //! Designs a kilim from a repository name and a commit, and draws it.
 //!
 //! Anything that changes the output breaks the promise that a commit always
-//! gives the same kilim.
+//! gives the same kilim; the `golden` test guards it.
 
 use std::fmt::Write as _;
 
@@ -9,6 +9,9 @@ const WIDTH: usize = 48;
 const HEIGHT: usize = 56;
 /// Outer line, guard stripe, five rows of motif, inner line.
 const BORDER: usize = 8;
+
+/// Every SVG starts with this, so kilim can tell its own files from others.
+pub(crate) const SVG_START: &str = "<svg data-generator=\"kilim\"";
 
 type Rgb = [u8; 3];
 
@@ -131,6 +134,38 @@ impl Kilim {
             out.push_str("\x1b[0m\n");
         }
         let _ = writeln!(out, "{}", self.label);
+        out
+    }
+
+    /// Draws the kilim as an SVG image, one path for each colour.
+    pub(crate) fn svg(&self) -> String {
+        let title = self
+            .label
+            .replace('&', "&amp;")
+            .replace('<', "&lt;")
+            .replace('>', "&gt;");
+        let mut out = format!(
+            "{SVG_START} xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 {WIDTH} {HEIGHT}\" \
+             width=\"{}\" height=\"{}\" role=\"img\" shape-rendering=\"crispEdges\">\n\
+             <title>Kilim: {title}</title>\n",
+            WIDTH * 10,
+            HEIGHT * 10,
+        );
+        for thread in [Ground, Dark, Cream, First, Second] {
+            let [r, g, b] = self.palette[thread as usize];
+            let _ = write!(out, "<path fill=\"#{r:02x}{g:02x}{b:02x}\" d=\"");
+            for (y, row) in self.grid.iter().enumerate() {
+                let mut x = 0;
+                for run in row.chunk_by(|a, b| a == b) {
+                    if run[0] == thread {
+                        let _ = write!(out, "M{x} {y}h{0}v1h-{0}z", run.len());
+                    }
+                    x += run.len();
+                }
+            }
+            out.push_str("\"/>\n");
+        }
+        out.push_str("</svg>\n");
         out
     }
 }
@@ -268,6 +303,14 @@ mod tests {
 
     const COMMIT: &str = "edd0b76301f53408965727123b22dda616848ed8";
 
+    /// If this fails, every kilim people have already saved would change.
+    /// Update the number only when that is what you want.
+    #[test]
+    fn golden() {
+        let svg = Kilim::weave("kilim", COMMIT).svg();
+        assert_eq!(Rng::new(&svg).0, 0x144a_9d6d_cd98_4426);
+    }
+
     #[test]
     fn the_name_sets_the_colours_and_the_commit_sets_the_pattern() {
         let kilim = Kilim::weave("kilim", COMMIT);
@@ -287,6 +330,13 @@ mod tests {
             assert!(grid.iter().eq(grid.iter().rev()));
             assert!(grid.iter().all(|row| row.iter().eq(row.iter().rev())));
         }
+    }
+
+    #[test]
+    fn a_name_cannot_break_the_svg() {
+        let svg = Kilim::weave("a<b>&c", COMMIT).svg();
+        assert!(svg.starts_with(SVG_START));
+        assert!(svg.contains("<title>Kilim: a&lt;b&gt;&amp;c · edd0b76</title>"));
     }
 
     #[test]

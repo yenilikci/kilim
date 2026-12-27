@@ -11,7 +11,7 @@ license = "MIT OR Apache-2.0"
 repository = "https://github.com/yenilikci/kilim"
 readme = "README.md"
 # Up to 5 each; categories must be crates.io slugs: https://crates.io/category_slugs
-keywords = ["git", "kilim", "terminal", "generative-art"]
+keywords = ["git", "kilim", "svg", "terminal", "generative-art"]
 categories = ["command-line-utilities", "development-tools"]
 # Only these files go into the published crate.
 include = ["src/**", "tests/**", "build.rs", "LICENSE-*", "README.md", "CHANGELOG.md"]

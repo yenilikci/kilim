@@ -6,4 +6,4 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Added
 
-- `kilim` shows the kilim of the current commit in the terminal.
+- `kilim` shows the kilim of the current commit in the terminal, and `--svg` saves it as an SVG file.

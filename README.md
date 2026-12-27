@@ -4,9 +4,11 @@
 
 Weaves a kilim pattern from a git repository's name and commit
 
+<img src="example.svg" alt="A kilim with a stepped diamond medallion and a patterned border" width="240">
+
 The repository's name sets the colours and the commit sets the medallion and the border. The same commit always gives the same kilim, and a new commit gives a new pattern in the same colours.
 
-It runs on your machine, needs only `git`, and changes nothing in the repository.
+It runs on your machine, needs only `git`, and changes nothing in the repository: the one file it writes is the SVG you ask for.
 
 ## Install
 
@@ -17,10 +19,19 @@ cargo install --locked --git https://github.com/yenilikci/kilim
 ## Usage
 
 ```sh
-kilim    # show the kilim of the current commit
+kilim                    # show the kilim of the current commit
+kilim --svg kilim.svg    # save it as an SVG file instead
 ```
 
-The terminal must support 24-bit colour, as most current ones do.
+The terminal must support 24-bit colour, as most current ones do. If it doesn't, use `--svg`.
+
+`--svg` replaces an older kilim, but never a file that kilim did not make.
+
+### In a README or release notes
+
+For a release, check out the tag, save the SVG and attach it to the release.
+
+A kilim committed to the repository is always one commit behind, because committing it makes a new commit.
 
 ### Where the name comes from
 
