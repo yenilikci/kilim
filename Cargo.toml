@@ -15,8 +15,6 @@ keywords = ["git", "kilim", "svg", "terminal", "generative-art"]
 categories = ["command-line-utilities", "development-tools"]
 # Only these files go into the published crate.
 include = ["src/**", "tests/**", "build.rs", "LICENSE-*", "README.md", "CHANGELOG.md"]
-# Remove this line to publish to crates.io.
-publish = false
 
 [dependencies]
 # Without "color": it needs a full MinGW to build with the GNU toolchain on Windows.

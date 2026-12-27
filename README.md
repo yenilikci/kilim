@@ -10,10 +10,14 @@ The repository's name sets the colours and the commit sets the medallion and the
 
 It runs on your machine, needs only `git`, and changes nothing in the repository: the one file it writes is the SVG you ask for.
 
+Works on Windows. The code should work on Linux and macOS too, but nobody has tried it there yet.
+
 ## Install
 
+You need git and Rust ([rustup](https://rustup.rs) installs it):
+
 ```sh
-cargo install --locked --git https://github.com/yenilikci/kilim
+cargo install --locked kilim
 ```
 
 ## Usage
