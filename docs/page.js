@@ -1,5 +1,6 @@
 import { weave, dye, paths, repositoryName, DYES, BORDERS, WIDTH, HEIGHT, BORDER, GROUND, DARK, CREAM } from './weave.js';
 import { weaveHeading } from './letters.js';
+import { hangCloth, hangTassels } from './wind.js';
 
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
@@ -36,7 +37,7 @@ function shade(dye, cream) {
 
 const picture = (rows, scale = 1) => {
   const [width, height] = [rows[0].length, rows.length];
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width * scale}" height="${height * scale}" shape-rendering="crispEdges">${paths(rows)}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width * scale}" height="${height * scale}" preserveAspectRatio="none" shape-rendering="crispEdges">${paths(rows)}</svg>`;
 };
 const url = (svg) => `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 const colours = (kilim) => kilim.grid.map((row) => row.map((thread) => kilim.palette[thread]));
@@ -88,14 +89,15 @@ function cloth(kilim, size) {
 
 const loom = document.createElement('canvas');
 const ctx = loom.getContext('2d');
-const ABOVE = 5;
-const BELOW = 3;
+const FRINGE = 4; // rows of bare warp at each end
 let size = 0;
 let done = 0; // rows that are woven, from the bottom up
 let current = null; // the cloth on the loom
 let running = 0;
+let hanging = null; // the same cloth, in the wind
 
 function drawLoom(cream) {
+  if (hanging) hanging.fresh = true;
   ctx.clearRect(0, 0, loom.width, loom.height);
   const width = Math.max(1, Math.round(size / 7));
   for (let i = 0; i < WIDTH * 2; i += 1) {
@@ -108,12 +110,12 @@ function drawLoom(cream) {
   const rows = Math.floor(done);
   const top = HEIGHT - rows;
   const { width: w } = current;
-  if (rows > 0) ctx.drawImage(current, 0, top * size, w, rows * size, 0, (ABOVE + top) * size, w, rows * size);
+  if (rows > 0) ctx.drawImage(current, 0, top * size, w, rows * size, 0, (FRINGE + top) * size, w, rows * size);
   if (rows === HEIGHT || done === 0) return;
   // The row at work: the thread goes to the right, and the next one comes back.
   const part = Math.max(size, Math.round((done - rows) * w));
   const x = rows % 2 ? w - part : 0;
-  const y = (ABOVE + top - 1) * size;
+  const y = (FRINGE + top - 1) * size;
   ctx.drawImage(current, x, (top - 1) * size, part, size, x, y, part, size);
   ctx.fillStyle = cream;
   ctx.fillRect(rows % 2 ? x - size * 2 : x + part, y, size * 2, size);
@@ -149,7 +151,7 @@ async function putOnLoom(kilim, change) {
     await run(600, (part) => {
       show();
       ctx.globalAlpha = 1 - part;
-      ctx.drawImage(before, 0, ABOVE * size);
+      ctx.drawImage(before, 0, FRINGE * size);
       ctx.globalAlpha = 1;
     });
   } else {
@@ -169,7 +171,7 @@ function fitLoom() {
   if (next === size) return false;
   size = next;
   loom.width = WIDTH * size;
-  loom.height = (ABOVE + HEIGHT + BELOW) * size;
+  loom.height = (HEIGHT + 2 * FRINGE) * size;
   return true;
 }
 
@@ -318,6 +320,8 @@ for (const button of document.querySelectorAll('[data-copy]')) {
   });
 }
 
+hangTassels(document.querySelector('.fringe'), document.querySelector('.rug'), still.matches);
+
 const seen = new IntersectionObserver((entries) => {
   for (const { target, isIntersecting } of entries) {
     if (!isIntersecting) continue;
@@ -336,5 +340,9 @@ for (const heading of document.querySelectorAll('[data-woven]')) {
 for (const element of [$('pattern'), $('names'), document.querySelector('[data-new]')]) element.hidden = false;
 $('warp').replaceChildren(loom);
 fitLoom();
+if (!still.matches) hanging = hangCloth($('warp'), loom, (HEIGHT + FRINGE) / (HEIGHT + 2 * FRINGE), WIDTH * 2);
 setKilim('kilim', RELEASE, 'commit');
-new ResizeObserver(() => { if (fitLoom()) putOnLoom(kilim, 'size'); }).observe($('warp'));
+new ResizeObserver(() => {
+  if (fitLoom()) putOnLoom(kilim, 'size');
+  hanging?.fit();
+}).observe($('warp'));
