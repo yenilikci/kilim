@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>kilim: your last commit, woven</title>
+  <meta name="description" content="kilim weaves a pattern from a git repository in your terminal. The name dyes the wool, the commit sets the pattern, and the same commit always gives the same kilim.">
+  <meta name="theme-color" content="#1c2d4b">
+  <link rel="canonical" href="https://yenilikci.github.io/kilim/">
+  <meta property="og:title" content="kilim: your last commit, woven">
+  <meta property="og:description" content="The name of the repository dyes the wool. The commit sets the pattern.">
+  <meta property="og:image" content="https://yenilikci.github.io/kilim/card.png">
+  <meta property="og:url" content="https://yenilikci.github.io/kilim/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/sofia-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="page.js"></script>
+</head>
+<body>
+  <svg class="defs" width="0" height="0" aria-hidden="true">
+    <pattern id="wool" width="1" height="1" patternUnits="userSpaceOnUse">
+      <path fill="#000" fill-opacity=".17" d="M0 .25h1v.08h-1zM0 .58h1v.08h-1zM0 .92h1v.08h-1z"/>
+    </pattern>
+  </svg>
+
+  <div class="rug">
+    <header>
+      <a class="brand" href="#top">kilim</a>
+      <nav aria-label="Project">
+        <a href="https://github.com/yenilikci/kilim">GitHub</a>
+        <a href="https://crates.io/crates/kilim">crates.io</a>
+        <a href="#install">Install</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="loom">
+        <div class="intro">
+          <h1 data-woven>Your last commit, woven</h1>
+          <p>kilim weaves a pattern from a git repository, right in your terminal. The name of the repository dyes the wool, and the commit sets the pattern.</p>
+          <div class="command"><code>cargo install <span>--locked</span> kilim</code><button type="button" hidden data-copy="cargo install --locked kilim">Copy</button></div>
+        </div>
+        <div class="work">
+          <div class="warp" id="warp" role="img" aria-label="The kilim of kilim 0.1.0"><img src="kilim.svg" width="480" height="560" alt=""></div>
+          <form class="plaque" id="pattern" hidden>
+            <label for="name">Repository</label>
+            <input id="name" value="kilim" maxlength="100" autocomplete="off" autocapitalize="none" spellcheck="false">
+            <label for="commit">Commit</label>
+            <input id="commit" value="270fe43c3970b004389bcea752830728726f40f2" maxlength="64" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="hint">
+            <button type="submit">New commit</button>
+            <p id="hint" aria-live="polite">This page is a kilim too: a name dyes it, and a commit weaves it. Nothing leaves your browser.</p>
+          </form>
+        </div>
+      </section>
+
+      <section class="dyes step">
+        <div class="lead">
+          <h2 data-woven>The name dyes the wool</h2>
+          <div>
+            <p>There are eight dyes. A name picks three of them, with a cream and a dark, and keeps them for good. It comes from the address of <code>origin</code>, so every clone has the same colours.</p>
+            <div class="names" id="names" role="group" aria-label="Dye the page in the colours of" hidden></div>
+          </div>
+        </div>
+        <ul class="stripes" id="stripes">
+          <li style="--dye: #9e2b25"><span>madder</span></li>
+          <li style="--dye: #c4572b" data-role="accent"><span>brick</span></li>
+          <li style="--dye: #d19a2e"><span>saffron</span></li>
+          <li style="--dye: #6b7638"><span>olive</span></li>
+          <li style="--dye: #2f736b"><span>teal</span></li>
+          <li style="--dye: #27406b" data-role="accent"><span>indigo</span></li>
+          <li style="--dye: #5e2b4a"><span>aubergine</span></li>
+          <li style="--dye: #6e452a" data-role="ground"><span>walnut</span></li>
+        </ul>
+      </section>
+
+      <section class="borders step">
+        <div class="lead">
+          <h2 data-woven>The commit sets the pattern</h2>
+          <div>
+            <p>First it picks one of five borders. They are old Anatolian motifs, and not every weaver reads them the same way. These are common readings.</p>
+            <button class="again" type="button" data-new hidden>New commit</button>
+          </div>
+        </div>
+        <ol class="frieze" id="frieze">
+          <li><p><strong>Running water</strong> <i lang="tr">su yolu</i> <span>for life</span></p></li>
+          <li><p><strong>Wolf’s mouth</strong> <i lang="tr">kurt ağzı</i> <span>keeps wolves from the herd</span></p></li>
+          <li data-chosen><p><strong>Comb</strong> <i lang="tr">tarak</i> <span>protects births and marriages</span></p></li>
+          <li><p><strong>Eye</strong> <i lang="tr">göz</i> <span>turns the evil eye away</span></p></li>
+          <li><p><strong>Hook</strong> <i lang="tr">çengel</i> <span>catches the evil eye</span></p></li>
+        </ol>
+        <div class="quarter">
+          <div class="cut" id="cut"><img src="kilim.svg" width="480" height="560" loading="lazy" alt="A kilim. Its top left quarter is bright, and the other three are dim"></div>
+          <div>
+            <h3>Then it draws a quarter</h3>
+            <p>The rest is its mirror image. This is what the commit <code id="short">270fe43</code> asked for:</p>
+            <dl id="choices">
+              <div><dt>Border</dt><dd>comb</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="line step">
+        <div class="lead">
+          <h2 data-woven>New commit, new kilim</h2>
+          <p>These are the first commits of three real repositories. The colours stay, and the pattern moves on. Pick one, and the page puts it on.</p>
+        </div>
+        <div id="rugs"><p>See them on GitHub: <a href="https://github.com/yenilikci/kilim/commits/main">kilim</a>, <a href="https://github.com/yenilikci/turna/commits/main">turna</a> and <a href="https://github.com/yenilikci/tortu/commits/main">tortu</a>.</p></div>
+      </section>
+
+      <section class="home step">
+        <figure class="terminal">
+          <pre><code><b>$</b> kilim</code></pre>
+          <div id="screen"><img src="kilim.svg" width="480" height="560" loading="lazy" alt="The kilim, as the terminal shows it"></div>
+          <pre><code><span id="label">kilim · 270fe43</span>
+<b>$</b> kilim --svg kilim.svg
+<b>$</b> <span class="cursor"></span></code></pre>
+        </figure>
+        <div>
+          <h2 data-woven>It stays with you</h2>
+          <ul>
+            <li><strong>It changes nothing.</strong> kilim asks git for the name and the commit. The one file it writes is the SVG you ask for, and never over a file it did not make.</li>
+            <li><strong>It needs no network.</strong> Everything happens on your machine.</li>
+            <li><strong>It looks good on a release.</strong> Check out the tag, save the SVG and attach it. A kilim inside the repository is always one commit behind, because committing it makes a new commit.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="install step" id="install">
+        <h2 data-woven>Weave your own</h2>
+        <div class="steps">
+          <div>
+            <div class="command"><code>cargo install <span>--locked</span> kilim</code><button type="button" hidden data-copy="cargo install --locked kilim">Copy</button></div>
+            <div class="command"><code>kilim</code><button type="button" hidden data-copy="kilim">Copy</button></div>
+          </div>
+          <p>You need git and Rust, which <a href="https://rustup.rs">rustup</a> installs, and a terminal with 24-bit colour. kilim works on Windows. It should work on Linux and macOS too, but nobody has tried it there yet.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="step">
+      <p>Kilim is Turkish for a flat-woven rug. Weavers start at the bottom and work their way up, one row at a time.</p>
+      <nav aria-label="More">
+        <a href="https://github.com/yenilikci/kilim#readme">Documentation</a>
+        <a href="https://github.com/yenilikci/kilim/blob/main/CHANGELOG.md">Changes</a>
+        <a href="https://github.com/yenilikci/kilim/security/advisories/new">Report a vulnerability</a>
+        <span>MIT or Apache-2.0</span>
+      </nav>
+    </footer>
+  </div>
+  <div class="fringe" aria-hidden="true"></div>
+</body>
+</html>
