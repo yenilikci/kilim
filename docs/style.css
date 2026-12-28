@@ -78,14 +78,14 @@ header, main > *, footer { background-image: var(--grain); }
 .is-woven { display: flex; flex-wrap: wrap; gap: calc(1.6 * var(--c)) calc(3 * var(--c)); }
 .is-woven svg { display: block; width: calc(var(--w) * var(--c)); height: calc(8 * var(--c)); overflow: visible; fill: currentColor; shape-rendering: crispEdges; }
 .contour { fill: var(--dark); stroke: var(--dark); stroke-width: 1; stroke-linejoin: miter; }
-h1.is-woven { --c: min(.98vw, (100svh - 23rem) / 38); flex-direction: column; }
+h1.is-woven { --c: min(.7vw, (100svh - 25rem) / 32); max-width: calc(60 * var(--c)); }
 h2.is-woven { --c: clamp(3.4px, .6vw, 9px); }
 .is-waiting svg { clip-path: inset(110% -1px -1px); }
 .is-woven svg { transition: clip-path .7s steps(8); clip-path: inset(-1px); }
 
 header {
   display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 2rem;
-  padding: .8rem var(--edge) 0;
+  padding: 1.5rem var(--edge) 0;
   background-color: var(--deep);
 }
 header a { text-decoration: none; font-weight: 650; }
@@ -95,12 +95,11 @@ nav { display: flex; flex-wrap: wrap; gap: .4rem 1.75rem; }
 
 /* The loom */
 .loom {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2rem 3vw;
-  min-height: calc(100svh - 16 * var(--t) - 3rem);
-  padding: 1rem var(--edge) calc(6 * var(--step));
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(2.5rem, 5svh, 4rem) 5vw;
+  padding: clamp(2rem, 5svh, 4rem) var(--edge) calc(4 * var(--step) + clamp(3rem, 6svh, 5rem));
   background-color: var(--deep);
 }
-.intro p { max-width: 31rem; margin: 1.9rem 0 1.3rem; font-size: 1.25rem; }
+.intro p { max-width: 31rem; margin: 2.5rem 0 2rem; font-size: 1.25rem; }
 .command { display: flex; max-width: 29rem; background: var(--dark); color: var(--cream); }
 .command code { flex: 1; min-width: 0; padding: .8em 1.1em; overflow-x: auto; white-space: nowrap; }
 .command button, .plaque button, .again, .names button {
@@ -113,23 +112,26 @@ nav { display: flex; flex-wrap: wrap; gap: .4rem 1.75rem; }
 :is(.command, .plaque) button:hover, .again:hover { background: #fff; }
 :is(.command, .plaque) button:focus-visible { outline-color: var(--cream); }
 
-.work { --width: min(100%, (100svh - 8 * var(--t) - 20.5rem) * .77, 40rem); display: grid; justify-items: center; width: min(33vw, 40rem); }
+.work { --width: min(100%, (100svh - 8 * var(--t) - 20.5rem) * .75, 40rem); display: grid; justify-items: end; width: min(33vw, 40rem); }
 .warp { width: var(--width); min-width: 15rem; border-top: 12px solid var(--dark); box-shadow: -14px -12px 0 -12px var(--dark), 14px -12px 0 -12px var(--dark); }
 .warp img, .warp canvas { display: block; width: 100%; height: auto; }
 .plaque {
-  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .5rem .75rem;
-  width: 100%; padding: .9rem 1rem;
-  background: var(--dark); color: var(--cream);
+  display: grid; grid-template: "name-label commit-label ." "name commit button" "hint hint hint" / 1fr 2fr auto;
+  grid-column: 1 / -1; gap: .4rem 1rem;
+  color: var(--cream);
 }
-.plaque label { font-weight: 700; }
+.plaque label { grid-area: name-label; font-weight: 700; }
+.plaque [for="commit"] { grid-area: commit-label; }
 .plaque input {
   width: 100%; min-width: 0; min-height: 2.75rem; padding: 0 .7rem;
   border: 2px solid var(--cream); border-radius: 0;
-  background: transparent; color: inherit;
+  background: var(--dark); color: inherit;
   font: 1rem var(--mono);
 }
-.plaque #name { grid-column: 2 / -1; }
-.plaque p { grid-column: 1 / -1; font-size: 1.0625rem; line-height: 1.35; }
+.plaque #name { grid-area: name; }
+.plaque #commit { grid-area: commit; }
+.plaque button { grid-area: button; }
+.plaque p { grid-area: hint; margin-top: .4rem; font-size: 1.0625rem; line-height: 1.35; }
 .plaque [aria-invalid="true"] { border-style: dashed; }
 
 /* A stepped edge between two colours */
@@ -238,26 +240,22 @@ footer {
 }
 footer p { max-width: 38rem; font-size: 1.375rem; line-height: 1.4; }
 
-@media (max-width: 75rem) {
-  .plaque #commit { grid-column: 2 / -1; }
-  .plaque button { grid-column: 1 / -1; }
-}
 @media (max-width: 60rem) {
   .loom, .lead, main > .home, .quarter, .steps, footer { grid-template-columns: minmax(0, 1fr); }
-  .loom { padding-top: 1.75rem; }
-  h1.is-woven { --c: min(1.65vw, 14px); }
+  .loom { row-gap: 3.5rem; }
+  h1.is-woven { --c: min(1.25vw, 11px); }
   h2.is-woven { --c: clamp(3.4px, 1vw, 8px); }
   .install h2.is-woven { --c: 1.5vw; }
-  .work { --width: min(100%, 26rem); width: 100%; }
-  .plaque { max-width: 34rem; }
+  .work { --width: min(100%, 26rem); justify-items: center; width: 100%; }
   .cut { max-width: 24rem; }
 }
 @media (max-width: 40rem) {
   body { font-size: 1.125rem; }
   .command code { white-space: normal; }
   .command span { white-space: nowrap; }
-  .plaque { grid-template-columns: minmax(0, 1fr); }
-  .plaque :is(#name, #commit) { grid-column: auto; }
+  h1.is-woven { --c: 1.65vw; }
+  .plaque { grid-template: "name-label" "name" "commit-label" "commit" "button" "hint" / minmax(0, 1fr); }
+  .plaque :is([for="commit"], button) { margin-top: .6rem; }
   .stripes li { grid-template-columns: calc(var(--edge) + 7.5rem) 1fr; }
   .stripes [data-role] span { font-size: 1.375rem; }
   .frieze li { grid-template-columns: 1fr 1fr; }
