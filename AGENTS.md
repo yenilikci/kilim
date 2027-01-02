@@ -9,7 +9,7 @@ cargo fmt --all
 scripts/check.sh   # every check; it says what to install if a tool is missing
 ```
 
-Run both in one shell command (`cargo fmt --all && scripts/check.sh`) before you say a change is done. Nothing else runs the checks: there is no CI. Keep to the `rust-version` in `Cargo.toml`: the script checks it when that toolchain is installed.
+Run both in one shell command (`cargo fmt --all && scripts/check.sh`) before you say a change is done. GitHub only lints and tests, on Linux, macOS and Windows (`.github/workflows/tests.yml`); nothing else runs the other checks. Keep to the `rust-version` in `Cargo.toml`: the script checks it when that toolchain is installed.
 
 ## Rules
 
