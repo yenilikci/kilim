@@ -20,6 +20,7 @@ include = ["src/**", "tests/**", "build.rs", "LICENSE-*", "README.md", "CHANGELO
 # Without "color": it needs a full MinGW to build with the GNU toolchain on Windows.
 clap = { version = "4.6.10", default-features = false, features = ["derive", "error-context", "help", "std", "suggestions", "usage"] }
 thiserror = "2.0.21"
+yansi = { version = "1.0.1", default-features = false }
 
 [lints.rust]
 unsafe_code = "forbid"
