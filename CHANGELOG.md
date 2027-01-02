@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.1.1] - 2027-01-02
+
 ### Fixed
 
 - The classic Windows console shows the kilim in colour. It showed the codes for the colours instead.
