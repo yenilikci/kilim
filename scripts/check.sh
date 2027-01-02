@@ -3,8 +3,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-install="cargo install --locked cargo-deny@0.22.2 typos-cli@1.53.0"
-for tool in cargo-deny typos; do
+install="cargo install --locked cargo-deny@0.22.2 typos-cli@1.53.0 cargo-llvm-cov@0.9.4"
+for tool in cargo-deny cargo-llvm-cov typos; do
   command -v "$tool" > /dev/null || { echo "Missing $tool. Install the tools with: $install"; exit 1; }
 done
 
@@ -16,7 +16,7 @@ export CARGO_BUILD_WARNINGS=deny
 
 cargo fmt --all --check
 cargo clippy --all-targets --all-features --locked
-cargo test --all-features --locked
+scripts/coverage.sh
 cargo doc --no-deps --all-features --locked
 # Its own folder: in the shared one, the next `cargo test` runs the old program.
 cargo package --locked --allow-dirty --quiet --target-dir target/package-check
