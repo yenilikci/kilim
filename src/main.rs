@@ -55,12 +55,15 @@ fn run(svg: Option<&Path>) -> Result<(), Error> {
         result => result?,
     };
     let kilim = Kilim::weave(&find_name()?, &commit);
-    match svg {
-        Some(path) => save(path, &kilim.svg()),
-        None => io::stdout()
-            .write_all(kilim.ansi().as_bytes())
-            .map_err(Error::Show),
+    if let Some(path) = svg {
+        return save(path, &kilim.svg());
     }
+    // Switches colours on in the classic Windows console. Without one, as in a pipe, there
+    // is nothing to switch on.
+    yansi::Condition::os_support();
+    io::stdout()
+        .write_all(kilim.ansi().as_bytes())
+        .map_err(Error::Show)
 }
 
 /// The repository's name on its `origin`, so that every clone gets the same
